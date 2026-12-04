@@ -121,6 +121,28 @@
         emit('inspect', posTile)
     }
 
+    function treeShouldShow(row: number, column: number) {
+        switch(row) {
+            case 0:
+                return column < 1
+            case 1:
+                return column < 2
+            case 2:
+                return column < 3
+            case 3:
+                return column < 4
+            case 4:
+                return column < 5
+            case 5:
+                return column < 6
+            case 6:
+                return column < 2
+            case 7:
+                return column < 2
+            default: return false
+        }
+    }
+
 </script>
 
 <template>
@@ -145,7 +167,7 @@
                 </span>
             </span>
         </div>
-        <div class="board">
+        <!--<div class="board">
             <div v-for="(row, rowIndex) in board" :key="`${boardid}-row${rowIndex}`" class="row">
                 <div 
                     v-for="(tile, tileIndex) in row" 
@@ -156,6 +178,22 @@
                     <img :src="tile.image || 'https://i.imgur.com/rpGJNaE.png'">
                 </div>
             </div> 
+        </div>-->
+        <div class="board tree-board">
+            <div v-for="(row, rowIndex) in board" :key="`${boardid}-row${rowIndex}`" class="row tree-row">
+                <div 
+                    v-for="(tile, tileIndex) in row"
+                    :key="`${boardid}-row${rowIndex}-tile${tileIndex}`"
+                >
+                    <div 
+                        :class="{ tile: true, completed: tileCompleted(rowIndex, tileIndex), partcompleted: tilePartiallyCompleted(rowIndex, tileIndex) }"
+                        v-if="treeShouldShow(rowIndex, tileIndex)"
+                        @click="emitInspect(tile, rowIndex, tileIndex)"
+                    >
+                        <img :src="tile.image || 'https://i.imgur.com/rpGJNaE.png'">
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -270,7 +308,7 @@
     }
 
     .board {
-        background: #111111;
+        /* background: #111111; */
         padding-top: 4px;
         padding-right: 4px;
     }
@@ -294,16 +332,24 @@
         display: inline-block;
     }
 
+    .board .tree-row {
+        justify-content: center;
+    }
+
+    .board .tree-row .tile {
+        width: 50px;   
+    }
+
     .board .tile img {
         width: 100%;
         aspect-ratio: 1;
-        border: 3px solid #b46600; /*#c7c7c7;*/
+        border: 3px solid #008600; /*#c7c7c7;*/
         background: #242424;
         object-fit: contain;
     }
 
     .board .tile.completed img {
-        border-color: #7E0BA8;
+        border-color: #ff1c1c; /* #7E0BA8; */
         opacity: 0.5;
     }
 
