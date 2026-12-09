@@ -133,7 +133,7 @@
             <div class="contents">
                 <div class="text" style="text-align: right;">Misfits</div>
                     <div class="logo">
-                        <img src="/misfits-spooky.png">
+                        <img src="/misfits-christmas.png">
                         <!-- <img src="https://i.imgur.com/bzm3a7H.png"> -->
                     </div>
                 <div class="text">Bingo</div>
@@ -213,9 +213,9 @@
                 //text-shadow: 0.5px 2px 1px #481539;
                 //color: #9C2D7B;
 
-                text-shadow: 0.5px 3px 3px #704000;
-                color: #eb8500;
-                font-family: "Kilegore";
+                text-shadow: 0.5px 3px 3px #006300;
+                color: #008600;
+                font-family: "LastChristmas";
             }
 
             /*

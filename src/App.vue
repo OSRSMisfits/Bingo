@@ -178,6 +178,11 @@
         src: url('/public/KilegorePersonalUse-yYmZ2.otf');
     }
 
+    @font-face {
+        font-family: "LastChristmas";
+        src: url('/public/LastChristmas-Regular_PERSONAL_USE_ONLY.otf');
+    }
+
     .attribution {
         position: fixed;
         bottom: 0;
